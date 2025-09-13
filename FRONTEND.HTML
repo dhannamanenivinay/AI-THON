@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0; /* bg-slate-200 */
+        }
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 1.5rem; /* rounded-3xl */
+        }
+        .message-user {
+            background-color: #3b82f6; /* bg-blue-500 */
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0.5rem; /* rounded-br-lg */
+        }
+        .message-bot {
+            background-color: #ffffff; /* bg-white */
+            color: #1e293b; /* text-slate-900 */
+            align-self: flex-start;
+            border-bottom-left-radius: 0.5rem; /* rounded-bl-lg */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="flex flex-col h-[90vh] w-full max-w-2xl bg-white shadow-xl rounded-2xl overflow-hidden md:h-[80vh]">
+        
+        <!-- Header -->
+        <header class="bg-gray-800 text-white p-4 flex items-center justify-between shadow-md">
+            <h1 class="text-xl font-bold">Campus Assistant</h1>
+            <span class="text-xs text-gray-400">Powered by Gemini</span>
+        </header>
+
+        <!-- Chat Container -->
+        <main id="chat-container" class="flex-grow p-4 overflow-y-auto space-y-4">
+            <!-- Initial bot message -->
+            <div class="flex">
+                <div class="message message-bot">
+                    Hello! I'm your campus assistant. How can I help you today?
+                    
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Indicator -->
+        <div id="loading-indicator" class="p-4 text-center text-sm text-gray-500 hidden">
+            <div class="flex justify-center items-center">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Typing...
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 border-t border-gray-200 bg-white">
+            <div class="flex space-x-2">
+                <input type="text" id="user-input" placeholder="Type your message..."
+                       class="flex-grow p-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200">
+                <button id="send-btn" class="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-200">
+                    Send
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const loadingIndicator = document.getElementById('loading-indicator');
+
+        // This is our simulated "campus database"…
